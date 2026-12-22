@@ -1,1 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vijay Kumar | WordPress Front-End Developer at CGAlive</title>
+  <meta name="description" content="Portfolio of Vijay Kumar, WordPress Front-End Developer at CGAlive.com skilled in WordPress, HTML5, and CSS3." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-soft: #111827;
+      --card: #161f33;
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --accent: #22c55e;
+      --whatsapp: #25d366;
+      --radius: 16px;
+      --shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+      --max-w: 1140px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      line-height: 1.25;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header / Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 17, 32, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .brand {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 12px var(--primary);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 28px;
+      align-items: center;
+    }
+
+    nav a {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    .nav-cta {
+      background: var(--primary);
+      color: #0b1120 !important;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-weight: 600 !important;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .nav-cta:hover {
+      background: #7dd3fc;
+      transform: translateY(-1px);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 72px 0 80px;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.12), transparent 40%),
+        radial-gradient(circle at 85% 60%, rgba(34, 197, 94, 0.08), transparent 40%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--primary);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .status-badge .pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.25);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.35rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, #38bdf8, #4ade80);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      max-width: 580px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 24px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.96rem;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #0b1120;
+    }
+
+    .btn-primary:hover {
+      background: #7dd3fc;
+      transform: translateY(-2px);
+    }
+
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: #052e16;
+    }
+
+    .btn-whatsapp:hover {
+      background: #4ade80;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--card-border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .quick-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .quick-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Profile Card */
+    .profile-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      position: relative;
+    }
+
+    .profile-img-wrap {
+      width: 240px;
+      height: 240px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      padding: 5px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+    }
+
+    .profile-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      background: var(--bg-soft);
+    }
+
+    .profile-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 4px;
+    }
+
+    .profile-role {
+      color: var(--primary);
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .profile-tags {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--card-border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Section Commons */
+    section {
+      padding: 76px 0;
+    }
+
+    .section-alt {
+      background: var(--bg-soft);
+      border-top: 1px solid var(--card-border);
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 48px;
+    }
+
+    .section-eyebrow {
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      margin-bottom: 12px;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+    }
+
+    /* Skills Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .skill-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 28px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+
+    .skill-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--primary);
+      margin-bottom: 18px;
+    }
+
+    .skill-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+    }
+
+    .skill-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .progress-wrap {
+      background: rgba(255, 255, 255, 0.06);
+      height: 8px;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+    }
+
+    /* Company & Map Section */
+    .company-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    .company-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .company-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .company-title {
+      font-size: 1.55rem;
+      font-weight: 800;
+    }
+
+    .role-pill {
+      background: rgba(34, 197, 94, 0.15);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .company-desc {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      font-size: 0.97rem;
+    }
+
+    .company-details-list {
+      list-style: none;
+      display: grid;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .company-details-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+
+    .company-details-list svg {
+      flex-shrink: 0;
+      margin-top: 3px;
+      color: var(--primary);
+    }
+
+    .company-details-list span.label {
+      color: var(--text-muted);
+      display: block;
+      font-size: 0.8rem;
+    }
+
+    .map-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 400px;
+    }
+
+    .map-header {
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--card-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+
+    .map-header a {
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .map-frame {
+      flex: 1;
+      width: 100%;
+      min-height: 350px;
+      border: 0;
+    }
+
+    /* Contact Section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 32px;
+    }
+
+    .contact-cards {
+      display: grid;
+      gap: 18px;
+    }
+
+    .contact-box {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: border-color 0.2s ease;
+    }
+
+    .contact-box:hover {
+      border-color: var(--primary);
+    }
+
+    .contact-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .contact-icon.wa {
+      background: rgba(37, 211, 102, 0.14);
+      color: var(--whatsapp);
+    }
+
+    .contact-box small {
+      color: var(--text-muted);
+      display: block;
+      font-size: 0.82rem;
+    }
+
+    .contact-box strong {
+      font-size: 1.02rem;
+      word-break: break-all;
+    }
+
+    .copy-btn {
+      margin-left: auto;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      color: var(--text);
+      border-color: var(--primary);
+    }
+
+    .contact-form {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--card-border);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 10px;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+    }
+
+    /* Floating WhatsApp Button */
+    .floating-wa {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 99;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--whatsapp);
+      color: #052e16;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 25px rgba(37, 211, 102, 0.35);
+      transition: transform 0.2s ease;
+    }
+
+    .floating-wa:hover {
+      transform: scale(1.08);
+    }
+
+    /* Responsive */
+    @media (max-width: 920px) {
+      .hero-grid,
+      .company-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-card {
+        max-width: 420px;
+        margin: 0 auto;
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      nav ul {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: var(--bg-soft);
+        border-bottom: 1px solid var(--card-border);
+        flex-direction: column;
+        padding: 20px;
+        gap: 16px;
+      }
+
+      nav ul.open {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav-wrap">
+      <a href="#home" class="brand">
+        <span class="brand-dot"></span>
+        Vijay Kumar
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+
+      <nav>
+        <ul id="navMenu">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#company">Company & Map</a></li>
+          <li><a href="#contact" class="nav-cta">Contact Me</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="status-badge">
+          <span class="pulse"></span>
+          WordPress Front-End Developer @ CGAlive.com
+        </div>
+        <h1>Building Clean, Fast &amp; Responsive <span>WordPress</span> Websites.</h1>
+        <p>
+          Hi, I'm <strong>Vijay Kumar</strong> — a dedicated WordPress Front-End Developer skilled in
+          <strong>WordPress</strong>, <strong>HTML5</strong>, and <strong>CSS3</strong>. Currently crafting high-performing web experiences at
+          <a href="https://cgalive.com" target="_blank" rel="noopener" style="color: var(--primary); text-decoration: underline;">CGAlive.com</a>.
+        </p>
+
+        <div class="hero-actions">
+          <a href="https://wa.me/916303073392" target="_blank" rel="noopener" class="btn btn-whatsapp">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .1 5.37.1 11.96c0 2.11.55 4.17 1.6 5.98L0 24l6.22-1.63a11.92 11.92 0 0 0 5.83 1.49h.01c6.59 0 11.95-5.37 11.95-11.96 0-3.19-1.24-6.19-3.49-8.42ZM12.06 21.84h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.22-3.69.97.99-3.6-.24-.37a9.87 9.87 0 0 1-1.51-5.28c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.87-9.93 9.87Zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.08 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/>
+            </svg>
+            WhatsApp: +91 63030 73392
+          </a>
+          <a href="mailto:vijaykumar.lpg@gmail.com" class="btn btn-primary">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"/>
+              <path d="m22 7-10 6L2 7"/>
+            </svg>
+            Email Me
+          </a>
+          <a href="#company" class="btn btn-outline">Company &amp; Map</a>
+        </div>
+
+        <div class="quick-meta">
+          <span>📍 Hyderabad, India</span>
+          <span>💼 CGAlive (Creative Graphics Alive)</span>
+          <span>✉️ vijaykumar.lpg@gmail.com</span>
+        </div>
+      </div>
+
+      <!-- Profile Card -->
+      <div class="profile-card">
+        <div class="profile-img-wrap">
+          <img
+            src="https://vijaykumar0527.github.io/vijay/profile.png"
+            alt="Vijay Kumar - WordPress Front-End Developer"
+            onerror="this.src='https://ui-avatars.com/api/?name=Vijay+Kumar&background=0ea5e9&color=ffffff&size=256';"
+          />
+        </div>
+        <h3>Vijay Kumar</h3>
+        <div class="profile-role">WordPress Front-End Developer</div>
+        <div class="profile-tags">
+          <span class="tag">WordPress</span>
+          <span class="tag">HTML5</span>
+          <span class="tag">CSS3</span>
+          <span class="tag">Responsive UI</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="section-alt">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-eyebrow">Core Expertise</div>
+        <h2>Skills &amp; Technologies</h2>
+        <p>Focused on building pixel-accurate, accessible, and SEO-friendly WordPress front-end interfaces.</p>
+      </div>
+
+      <div class="skills-grid">
+        <!-- WordPress -->
+        <div class="skill-card">
+          <div class="skill-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+          </div>
+          <h3>WordPress Development</h3>
+          <p>Custom theme styling, responsive page layouts, CMS content structuring, speed optimization, and user-friendly front-end integration.</p>
+          <div class="progress-wrap">
+            <div class="progress-bar" style="width: 92%;"></div>
+          </div>
+        </div>
+
+        <!-- HTML5 -->
+        <div class="skill-card">
+          <div class="skill-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="16 18 22 12 16 6"/>
+              <polyline points="8 6 2 12 8 18"/>
+            </svg>
+          </div>
+          <h3>HTML5</h3>
+          <p>Clean, semantic markup built for accessibility, cross-browser compatibility, structured data, and strong search engine visibility.</p>
+          <div class="progress-wrap">
+            <div class="progress-bar" style="width: 95%;"></div>
+          </div>
+        </div>
+
+        <!-- CSS3 -->
+        <div class="skill-card">
+          <div class="skill-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <path d="M3 9h18M9 21V9"/>
+            </svg>
+          </div>
+          <h3>CSS3 &amp; Responsive Design</h3>
+          <p>Modern Flexbox and CSS Grid layouts, custom animations, mobile-first breakpoints, and crisp UI styling across all screen sizes.</p>
+          <div class="progress-wrap">
+            <div class="progress-bar" style="width: 93%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Company & Map Section -->
+  <section id="company">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-eyebrow">Workplace &amp; Location</div>
+        <h2>Company Details &amp; Map</h2>
+        <p>Currently working as a WordPress Front-End Developer at CGAlive in Hyderabad.</p>
+      </div>
+
+      <div class="company-grid">
+        <!-- Company Info Card -->
+        <div class="company-card">
+          <div>
+            <div class="company-header">
+              <h3 class="company-title">CGAlive</h3>
+              <span class="role-pill">WordPress Front-End Developer</span>
+            </div>
+            <p class="company-desc">
+              <strong>CGAlive (Creative Graphics Alive)</strong> is a Hyderabad-based creative design and digital growth agency founded in 2006. The team specializes in WordPress web design, SEO &amp; AEO, UI/UX design, brand identity, and digital marketing.
+            </p>
+
+            <ul class="company-details-list">
+              <li>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+                <div>
+                  <span class="label">Office Address</span>
+                  Plot A-49, 1st Floor, Indian Airlines Colony, Begumpet, Hyderabad - 500016, Telangana, India
+                </div>
+              </li>
+              <li>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/>
+                  <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10"/>
+                </svg>
+                <div>
+                  <span class="label">Official Website</span>
+                  <a href="https://cgalive.com" target="_blank" rel="noopener" style="color: var(--primary);">https://cgalive.com</a>
+                </div>
+              </li>
+              <li>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                <div>
+                  <span class="label">Company Contact</span>
+                  +91 98483 44550 &nbsp;|&nbsp; hi@cgalive.com
+                </div>
+              </li>
+              <li>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/>
+                  <polyline points="12 6 12 12 16 14"/>
+                </svg>
+                <div>
+                  <span class="label">Working Hours</span>
+                  Monday – Friday: 9:30 AM – 6:30 PM IST
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <a href="https://cgalive.com" target="_blank" rel="noopener" class="btn btn-outline">
+            Visit CGAlive.com ↗
+          </a>
+        </div>
+
+        <!-- Embedded Google Map -->
+        <div class="map-card">
+          <div class="map-header">
+            <span>📍 <strong>CGAlive Location Map</strong> (Begumpet, Hyderabad)</span>
+            <a href="https://maps.google.com/?q=CGAlive+A-49+Indian+Airlines+Colony+Begumpet+Hyderabad" target="_blank" rel="noopener">Open in Google Maps ↗</a>
+          </div>
+          <iframe
+            class="map-frame"
+            title="CGAlive Office Location Map"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=CGAlive%20A-49%20Indian%20Airlines%20Colony%20Begumpet%20Hyderabad&t=&z=15&ie=UTF8&iwloc=&output=embed">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="section-alt">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-eyebrow">Get In Touch</div>
+        <h2>Contact Vijay Kumar</h2>
+        <p>Have a WordPress project, front-end task, or collaboration idea? Reach out directly via WhatsApp or Email.</p>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Direct Contact Cards -->
+        <div class="contact-cards">
+          <div class="contact-box">
+            <div class="contact-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="m22 7-10 6L2 7"/>
+              </svg>
+            </div>
+            <div>
+              <small>Email Address</small>
+              <a href="mailto:vijaykumar.lpg@gmail.com"><strong>vijaykumar.lpg@gmail.com</strong></a>
+            </div>
+            <button class="copy-btn" onclick="copyText('vijaykumar.lpg@gmail.com', this)">Copy</button>
+          </div>
+
+          <div class="contact-box">
+            <div class="contact-icon wa">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .1 5.37.1 11.96c0 2.11.55 4.17 1.6 5.98L0 24l6.22-1.63a11.92 11.92 0 0 0 5.83 1.49h.01c6.59 0 11.95-5.37 11.95-11.96 0-3.19-1.24-6.19-3.49-8.42Z"/>
+              </svg>
+            </div>
+            <div>
+              <small>WhatsApp (India +91)</small>
+              <a href="https://wa.me/916303073392" target="_blank" rel="noopener"><strong>+91 63030 73392</strong></a>
+            </div>
+            <button class="copy-btn" onclick="copyText('+916303073392', this)">Copy</button>
+          </div>
+
+          <div class="contact-box">
+            <div class="contact-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 7h-9M14 17H5"/>
+                <circle cx="17" cy="17" r="3"/>
+                <circle cx="7" cy="7" r="3"/>
+              </svg>
+            </div>
+            <div>
+              <small>Current Role &amp; Company</small>
+              <strong>WordPress Front-End Developer at CGAlive.com</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Message Form -->
+        <form class="contact-form" id="contactForm">
+          <div class="form-group">
+            <label for="senderName">Your Name</label>
+            <input type="text" id="senderName" placeholder="Enter your name" required />
+          </div>
+          <div class="form-group">
+            <label for="senderEmail">Your Email</label>
+            <input type="email" id="senderEmail" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="senderMessage">Message</label>
+            <textarea id="senderMessage" rows="4" placeholder="Tell me about your WordPress or HTML/CSS requirements..." required></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-whatsapp" onclick="sendViaWhatsApp()">Send via WhatsApp</button>
+            <button type="submit" class="btn btn-primary">Send via Email</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; <span id="year"></span> Vijay Kumar — WordPress Front-End Developer at <a href="https://cgalive.com" target="_blank" rel="noopener" style="color: var(--primary);">CGAlive.com</a></p>
+      <div class="footer-links">
+        <a href="mailto:vijaykumar.lpg@gmail.com">vijaykumar.lpg@gmail.com</a>
+        <a href="https://wa.me/916303073392" target="_blank" rel="noopener">WhatsApp: +91 63030 73392</a>
+        <a href="https://cgalive.com" target="_blank" rel="noopener">cgalive.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a
+    href="https://wa.me/916303073392"
+    target="_blank"
+    rel="noopener"
+    class="floating-wa"
+    aria-label="Chat on WhatsApp +91 63030 73392"
+    title="Chat on WhatsApp (+91 63030 73392)"
+  >
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .1 5.37.1 11.96c0 2.11.55 4.17 1.6 5.98L0 24l6.22-1.63a11.92 11.92 0 0 0 5.83 1.49h.01c6.59 0 11.95-5.37 11.95-11.96 0-3.19-1.24-6.19-3.49-8.42ZM12.06 21.84h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.22-3.69.97.99-3.6-.24-.37a9.87 9.87 0 0 1-1.51-5.28c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.87-9.93 9.87Zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.08 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/>
+    </svg>
+  </a>
+
+  <script>
+    // Set current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile Menu Toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+    menuToggle.addEventListener('click', () => {
+      navMenu.classList.toggle('open');
+    });
+    navMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navMenu.classList.remove('open'));
+    });
+
+    // Copy helper
+    function copyText(text, btn) {
+      navigator.clipboard.writeText(text).then(() => {
+        const prev = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => (btn.textContent = prev), 1800);
+      });
+    }
+
+    // Send via Email (mailto)
+    document.getElementById('contactForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = document.getElementById('senderName').value.trim();
+      const email = document.getElementById('senderEmail').value.trim();
+      const msg = document.getElementById('senderMessage').value.trim();
+
+      const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${msg}`);
+      window.location.href = `mailto:vijaykumar.lpg@gmail.com?subject=${subject}&body=${body}`;
+    });
+
+    // Send via WhatsApp
+    function sendViaWhatsApp() {
+      const name = document.getElementById('senderName').value.trim() || 'Visitor';
+      const email = document.getElementById('senderEmail').value.trim();
+      const msg = document.getElementById('senderMessage').value.trim() || 'Hi Vijay, I would like to connect with you.';
+
+      const text = encodeURIComponent(`Hi Vijay, I am ${name}${email ? ' (' + email + ')' : ''}.\n\n${msg}`);
+      window.open(`https://wa.me/916303073392?text=${text}`, '_blank', 'noopener');
+    }
+  </script>
+</body>
+</html>
